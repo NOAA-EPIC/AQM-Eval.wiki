@@ -28,6 +28,7 @@ git clone -b ${branch} https://github.com/benkozi/AQM-Eval.git
 ```shell
 cd <AQM-Eval clone directory>
 conda env create -f environment.yml
+conda run -n aqm-eval pip install .
 ```
 
 # Run the Evaluation
