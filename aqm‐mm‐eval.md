@@ -26,8 +26,113 @@ Observation dataset templates are configured per-package via the `melodies_monet
 
 ## Multi-Model Configuration
 
+Multiple models may be configured in the same evaluation. There is no upper limit to the number of models, but it is worth noting that increasing the number of models will increase the runtime of the evaluation.
+
+At least one model configuration must have `is_host: true`. See the [Forecast Modes](#forecast-modes) section for additional information on host models. In general, the UFS-SRW setup will automatically configure the host model.
+
 ### Scorecards
+
+Any number of scorecard combinations may be configured. A scorecard must have a unique identifier key and a mapping containing the control and sensitiviy model labels. For example:
+```yaml
+...
+scorecards:
+  ScoreCard-AB:
+    control: model-a
+    sensitivity: model-b
+  Scorecard-CD:
+    control: model-c
+    sensitivity: model-d
+...
+```
 
 ## Batch Execution Arguments
 
+Batch execution arguments are configured at the package and task levels. There are also platform and task defaults. Currently, platform defaults are only used to define the number of cores per node on a given platform.
+
+* `melodies_monet_parm.aqm.packages.<PackageKey>.execution.prep`: Package-specific execution arguments for the prep/initialization tasks. 
+* `melodies_monet_parm.aqm.packages.<PackageKey>.execution.tasks`: Task-specific execution arguments. Use the tasks's unique key to identify which task to override defaults.
+* `melodies_monet_parm.aqm.task_defaults`: Default task execution arguments to use without overrides.
+* `melodies_monet_parm.platform_defaults`: Platform-specific execution arguments.
+
 # UFS-SRW Cookbooks
+
+This section contains some cookbooks that can be adapted to run MM-enabled evaluations in the UFS-SRW.
+
+## Evaluation with a Forecast - Single Model
+
+As simple as it gets for running a single model evaluation.
+
+```yaml
+melodies_monet_parm:
+  aqm:
+    active: true  # The evaluation will be enabled.
+    no_forecast: false  # Forecast task(s) will run before the evaluation. The "host" model will be an evaluation target.
+    models:  # Models to evaluation. Only one target model in this scenario.
+      eval:  # Unique model key/label.
+        title: "Evaluation Target"  # Unique model title used for plotting. 
+        plot_kwargs:  # Plotting overrides (only color is required as it needs to be unique).
+          color: g
+    packages:
+      aqs_pm:
+        active: true  # Packages can be disabled by setting this value to false.
+        # An observation file template is required for each package.
+        observation_template: /data/aqm-use-case-download/Observations/AQS/pm25_spec_daily/AQS_20230601_20230701.nc
+      aqs_voc:
+        active: true
+        observation_template: /data/aqm-use-case-download/Observations/AQS/vocs/AQS_20230601_20230701.nc
+      chem:
+        active: true
+        observation_template: /data/aqm-use-case-download/Observations/AirNow/AirNow_20230601_20230701.nc
+      ish:
+        active: true
+        observation_template: /data/aqm-use-case-download/Observations/ISH/ISH-Lite_20230601_20230701.nc
+```
+
+## Evaluation using Three External Experiments with Scorecards
+
+```yaml
+melodies_monet_parm:
+  aqm:
+    active: true  # The evaluation will be enabled.
+    no_forecast: true  # Forecast task will not run. Current experiment directory used for data and workflow orchestration only.
+    models:  # Models to evaluate
+      target-a:
+        title: "Target A" 
+        expt_dir: /path/to/experiment/directory/a
+        plot_kwargs:
+          color: g
+      target-b:
+        title: "Target B" 
+        expt_dir: /path/to/experiment/directory/b
+        plot_kwargs:
+          color: k
+      target-c:
+        title: "Target C" 
+        expt_dir: /path/to/experiment/directory/c
+        plot_kwargs:
+          color: r
+    scorecards:
+      Scorecard-AB:
+        control: target-a
+        sensitivity: target-b
+      Scorecard-BC:
+        control: target-b
+        sensitivity: target-c
+      Scorecard-AC:
+        control: target-a
+        sensitivity: target-c
+    packages:
+      aqs_pm:
+        active: true  # Packages can be disabled by setting this value to false.
+        # An observation file template is required for each package.
+        observation_template: /data/aqm-use-case-download/Observations/AQS/pm25_spec_daily/AQS_20230601_20230701.nc
+      aqs_voc:
+        active: true
+        observation_template: /data/aqm-use-case-download/Observations/AQS/vocs/AQS_20230601_20230701.nc
+      chem:
+        active: true
+        observation_template: /data/aqm-use-case-download/Observations/AirNow/AirNow_20230601_20230701.nc
+      ish:
+        active: true
+        observation_template: /data/aqm-use-case-download/Observations/ISH/ISH-Lite_20230601_20230701.nc
+```
