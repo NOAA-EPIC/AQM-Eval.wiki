@@ -1,16 +1,10 @@
 # Install AQM-Eval
 
-## Clone the SRW
+## Clone & Build SRW
 
-Only _cloning_ the SRW and submodules should be needed. However, I (`benkozi`) have not tried without a full build. None of the built executables are used. Note that branches/urls will change as code gets merged.
+The target SRW branch is `feat/additional-mm-eval-pkgs`. The full app is not used. However, the `srw_app` conda environment needs to be installed. It's easiest to do that through the build script.
 
-```shell
-branch="feat/additional-mm-eval-pkgs"
-git clone -b ${branch} https://github.com/ufs-community/ufs-srweather-app.git
-
-cd </path/to/ufs-srweather-app/>
-./manage_externals/checkout_externals
-```
+https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application
 
 ## Clone AQM-Eval
 
