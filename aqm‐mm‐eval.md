@@ -1,3 +1,48 @@
+# Install & Run
+
+It is recommended to quickly read through the full wiki content here before running an initial evaluation.
+
+## Install AQM-Eval
+
+### Standalone Installation
+
+```shell
+branch="main"
+git clone -b ${branch} https://github.com/NOAA-EPIC/AQM-Eval.git
+cd AQM-Eval
+conda env create -f environment.yml  # Optionally use environment-dev.yml if installing a development environment
+pip install .  # Optionally use "pip -e" to install in editable mode
+conda run -n aqm-eval aqm-mm-eval --help
+```
+
+### Installation in the UFS-SRW Environment
+
+Clone and build the UFS-SRW: https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application. The full SRW build is only needed when running a forecast. However, the `srw_app` conda environment is needed, and it's easiest to install that via the build script.
+
+Clone `AQM-Eval` in a directory external to the SRW repository.
+
+```shell
+branch="main"
+git clone -b ${branch} https://github.com/benkozi/AQM-Eval.git
+```
+
+#### Install the AQM-Eval conda environment
+
+1. Activate the `srw-app` conda environment following: https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application
+2. Install the AQM-Eval conda env
+```shell
+cd <AQM-Eval clone directory>
+conda env create -f environment.yml
+conda run -n aqm-eval pip install .
+```
+
+## Run the Evaluation
+
+1. Copy the experiment configuration to `config.yaml` like normal.
+2. Update the configuration following examples from [UFS-SRW Cookbooks](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90mm%E2%80%90eval#ufs-srw-cookbooks).
+3. Generate and launch the workflow.
+4. When the MM tasks execute, "run" data composed of configuration files and linked/pre-processed data will appear in the `mm_run` directory. Outputs comprising plots, statistics, and paired files appear in `mm_output` unless otherwise configured.
+
 # Configuration
 
 The wrapper uses a single configuration file to drive task creation and the runtime environment. Currently, the wrapper is tuned to work with the [UFS-SRW](https://github.com/ufs-community/ufs-srweather-app) workflow engine ([uwtools](https://uwtools.readthedocs.io/en/main/) generating a [rocoto](https://christopherwharrop.github.io/rocoto/) workflow). For example configurations to use with the UFS-SRW see the [UFS-SRW Cookbooks](#ufs-srw-cookbooks) section below. This section will describe the configuration format with background information on key terminology. 
@@ -32,7 +77,7 @@ At least one model configuration must have `is_host: true`. See the [Forecast Mo
 
 ### Scorecards
 
-Any number of scorecard combinations may be configured. A scorecard must have a unique identifier key and a mapping containing the control and sensitiviy model labels. For example:
+Any number of scorecard combinations may be configured. A scorecard must have a unique identifier key and a mapping containing the control and sensitivity model labels. For example:
 ```yaml
 ...
 scorecards:
@@ -58,11 +103,29 @@ Batch execution arguments are configured at the package and task levels. There a
 
 This section contains some cookbooks that can be adapted to run MM-enabled evaluations in the UFS-SRW.
 
+## Limitations (Gotchas)
+
+* Evaluation expects output at a _24 hour_ cycling frequency. This frequency constraint can eventually be relaxed. So, right now, `INCR_CYCL_FREQ: 24` is required.
+* Out-of-the-box execution batch arguments will likely need to be adjusted for your use case.
+
 ## Evaluation with a Forecast - Single Model
 
 As simple as it gets for running a single model evaluation.
 
 ```yaml
+...
+workflow:
+  ...
+  DATE_LAST_CYCL_MM: <last UFS-SRW cycle date for the evaluation>
+  ...
+  taskgroups:
+    - parm/wflow/prep.yaml
+    - parm/wflow/aqm_prep.yaml
+    - parm/wflow/coldstart.yaml
+    - parm/wflow/post.yaml
+    - parm/wflow/aqm_post_melodies_monet.yaml
+...
+
 melodies_monet_parm:
   aqm:
     active: true  # The evaluation will be enabled.
@@ -90,7 +153,19 @@ melodies_monet_parm:
 
 ## Evaluation using Three External Experiments with Scorecards
 
+Note: There is a `rocoto` hack involved with the `no_forecast` experiment configuration. When `no_forecast: true`, the UFS-SRW variable `DATE_LAST_CYCL` should be set 48 hours after `DATE_FIRST_CYCL`. This setting allows `rocoto` to cycle appropriately. The evaluation happends in the second 24-hour "cycle".
+
 ```yaml
+...
+workflow:
+  ...
+  DATE_LAST_CYCL: <48 hours after DATE_FIRST_CYCL>
+  DATE_LAST_CYCL_MM: <last UFS-SRW cycle date for the evaluation>
+  ...
+  taskgroups:
+    - parm/wflow/aqm_post_melodies_monet.yaml
+...
+
 melodies_monet_parm:
   aqm:
     active: true  # The evaluation will be enabled.
@@ -111,6 +186,7 @@ melodies_monet_parm:
         expt_dir: /path/to/experiment/directory/c
         plot_kwargs:
           color: r
+    # Each scorecard requires a unique identifier key and a control/sensitivity mapping to model keys (labels).
     scorecards:
       Scorecard-AB:
         control: target-a
