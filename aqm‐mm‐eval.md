@@ -1,6 +1,6 @@
 # Install & Run
 
-It is recommended to quickly read through the full wiki content here before running an initial evaluation.
+It is recommended to quickly read through the full wiki content before running an evaluation.
 
 ## Install AQM-Eval
 
@@ -17,7 +17,11 @@ conda run -n aqm-eval aqm-mm-eval --help
 
 ### Installation in the UFS-SRW Environment
 
-Clone and build the UFS-SRW: https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application. The full SRW build is only needed when running a forecast. However, the `srw_app` conda environment is needed, and it's easiest to install that via the build script.
+#### Clone and build the UFS-SRW
+
+Follow the UFS-SRW [clone and build instructions](https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application). The full SRW build is needed when running a forecast, and the `srw_app` conda environment is also needed. It's easiest to install the conda environment via the build script.
+
+#### Clone the AQM-Eval repository
 
 Clone `AQM-Eval` in a directory external to the SRW repository.
 
@@ -28,8 +32,8 @@ git clone -b ${branch} https://github.com/benkozi/AQM-Eval.git
 
 #### Install the AQM-Eval conda environment
 
-1. Activate the `srw-app` conda environment following: https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application
-2. Install the AQM-Eval conda env
+1. Activate the `srw-app` conda environment following [these instructions](https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application).
+2. Install the AQM-Eval conda environment:
 ```shell
 cd <AQM-Eval clone directory>
 conda env create -f environment.yml
@@ -38,7 +42,7 @@ conda run -n aqm-eval pip install .
 
 ## Run the Evaluation
 
-1. Copy the experiment configuration to `config.yaml` like normal.
+1. Copy the UFS-SRW experiment configuration to `config.yaml` like normal.
 2. Update the configuration following examples from [UFS-SRW Cookbooks](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90mm%E2%80%90eval#ufs-srw-cookbooks).
 3. Generate and launch the workflow.
 4. When the MM tasks execute, "run" data composed of configuration files and linked/pre-processed data will appear in the `mm_run` directory. Outputs comprising plots, statistics, and paired files appear in `mm_output` unless otherwise configured.
@@ -153,7 +157,7 @@ melodies_monet_parm:
 
 ## Evaluation using Three External Experiments with Scorecards
 
-Note: There is a `rocoto` hack involved with the `no_forecast` experiment configuration. When `no_forecast: true`, the UFS-SRW variable `DATE_LAST_CYCL` should be set 48 hours after `DATE_FIRST_CYCL`. This setting allows `rocoto` to cycle appropriately. The evaluation happends in the second 24-hour "cycle".
+Note: There is a `rocoto` hack involved with the `no_forecast` experiment configuration. When `no_forecast: true`, the UFS-SRW variable `DATE_LAST_CYCL` should be set 48 hours after `DATE_FIRST_CYCL`. This setting allows `rocoto` to cycle appropriately. The MM evaluation executes in the second 24-hour "cycle".
 
 ```yaml
 ...
