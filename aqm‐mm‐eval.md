@@ -2,26 +2,13 @@
 
 It is recommended to quickly read through the full wiki content before running an evaluation.
 
-## Install AQM-Eval
+## Install AQM-Eval in the UFS-SRW Environment
 
-### Standalone Installation
-
-```shell
-branch="main"
-git clone -b ${branch} https://github.com/NOAA-EPIC/AQM-Eval.git
-cd AQM-Eval
-conda env create -f environment.yml  # Optionally use environment-dev.yml if installing a development environment
-pip install .  # Optionally use "pip -e" to install in editable mode
-conda run -n aqm-eval aqm-mm-eval --help
-```
-
-### Installation in the UFS-SRW Environment
-
-#### Clone and build the UFS-SRW
+### Clone and build the UFS-SRW
 
 Follow the UFS-SRW [clone and build instructions](https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application). The full SRW build is needed when running a forecast, and the `srw_app` conda environment is also needed. It's easiest to install the conda environment via the build script.
 
-#### Clone the AQM-Eval repository
+### Clone the AQM-Eval repository
 
 Clone `AQM-Eval` in a directory external to the SRW repository.
 
@@ -30,7 +17,7 @@ branch="main"
 git clone -b ${branch} https://github.com/benkozi/AQM-Eval.git
 ```
 
-#### Install the AQM-Eval conda environment
+### Install the AQM-Eval conda environment
 
 1. Activate the `srw-app` conda environment following [these instructions](https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application).
 2. Install the AQM-Eval conda environment:
