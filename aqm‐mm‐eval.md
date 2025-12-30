@@ -1,6 +1,6 @@
 # Install & Run
 
-It is recommended to quickly read through the full wiki content before running an evaluation.
+It is recommended to quickly read through the full wiki content before running an evaluation.  Depending on the MM packages, tasks, and forecast window duration, the jobs can be computationally demanding. Per the usual HPC recommendations, start small and scale as needed.
 
 ## Install AQM-Eval in the UFS-SRW Environment
 
@@ -20,12 +20,17 @@ git clone -b ${branch} https://github.com/benkozi/AQM-Eval.git
 ### Install the AQM-Eval conda environment
 
 1. Activate the `srw-app` conda environment following [these instructions](https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application).
-2. Install the AQM-Eval conda environment:
-```shell
-cd <AQM-Eval clone directory>
-conda env create -f environment.yml
-conda run -n aqm-eval pip install .
+2. Install the AQM-Eval conda environment: https://github.com/NOAA-EPIC/AQM-Eval/wiki#installation
+
+## Stage Observational Data
+
+For SRW-AQM use cases, the [AQM-Eval Data Sync utility](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90data%E2%80%90sync#download-melodies-monet-observations) utility is recommended to quickly stage all required observations.
+
 ```
+conda run -n aqm-eval aqm-data-sync observations --dst-dir <path to download location>
+```
+
+MM also offers utility to download and prepare observational datasets. See `Downloading Observations <https://melodies-monet.readthedocs.io/en/stable/getting_started/downloading_obs.html>`__ for more information.
 
 ## Run the Evaluation
 
@@ -59,6 +64,10 @@ The wrapper can run in two modes determined by the boolean `melodies_monet_parm.
 ## Observational Datasets
 
 Observation dataset templates are configured per-package via the `melodies_monet_parm.aqm.packages.<PackageKey>.observation_template` key. The observation dataset must cover the entire simulation window. Observation data is expected in MM format.
+
+## Check Availability of ICs and LBCs
+
+For the evaluation to work properly, at least a 48-hour forecast is required. It may be necessary to download additional IC and LBC datasets.
 
 ## Multi-Model Configuration
 
@@ -98,6 +107,12 @@ This section contains some cookbooks that can be adapted to run MM-enabled evalu
 
 * Evaluation expects output at a _24 hour_ cycling frequency. This frequency constraint can eventually be relaxed. So, right now, `INCR_CYCL_FREQ: 24` is required.
 * Out-of-the-box execution batch arguments will likely need to be adjusted for your use case.
+
+## Overview of the MM Evaluation Task Group
+
+The MM evaluation task group consists of an ``mm_prep_<MM package>`` task followed by a number of MM task-specific jobs ``mm_run_<MM package>_<MM task>``. The ``mm_run_<MM package>_save_paired`` task must run before other metatasks. There is a statistics concatenation task that runs followin the completion of all all ``mm_run_<MM package>_stats`` tasks.
+
+As the forecast windows increases in time duration, users are encouraged to tune the batch execution parameters (https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90mm%E2%80%90eval#batch-execution-arguments). Please reach out to SRW support with questions on walltime and node tasking. The default configurations are not expected to handle all use cases and customization may be required.
 
 ## Evaluation with a Forecast - Single Model
 
@@ -153,7 +168,7 @@ workflow:
   DATE_LAST_CYCL: <48 hours after DATE_FIRST_CYCL>
   DATE_LAST_CYCL_MM: <last UFS-SRW cycle date for the evaluation>
   ...
-  taskgroups:
+  taskgroups:  # Note other task groups can be commented or removed
     - parm/wflow/aqm_post_melodies_monet.yaml
 ...
 

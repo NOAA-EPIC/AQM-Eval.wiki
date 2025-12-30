@@ -27,7 +27,7 @@ conda run -n aqm-eval pip install .
 
 # Run the Evaluation
 
-Nothing special here. Copy the configuration ([`ush/aqm-use-cases/config.canopy-ish-only.yaml`](https://github.com/benkozi/ufs-srweather-app/blob/feat/additional-mm-eval-pkgs/ush/aqm-use-cases/config.canopy-ish-only.yaml)) to `config.yaml` like normal. Then generate and launch the workflow. In my test run, it took about 15 minutes once the jobs execute.
+Nothing special here. Copy the configuration ([`config.canopy-ish-only.yaml`](https://github.com/benkozi/AQM-Eval/blob/feat/additional-mm-pkgs-dev/spike/ufs-srw/config.canopy-ish-only.yaml)) to `config.yaml` like normal. Then generate and launch the workflow. In my test run, it took about 15 minutes once the jobs execute.
 
 # Gotchas
 
