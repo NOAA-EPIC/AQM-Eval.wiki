@@ -11,7 +11,7 @@ branch="main"
 git clone -b ${branch} https://github.com/NOAA-EPIC/AQM-Eval.git
 cd AQM-Eval
 conda env create -f environment.yml  # Optionally use environment-dev.yml if installing a development environment
-pip install .  # Optionally use "pip -e" to install in editable mode
+conda run -n aqm-eval pip install .  # Optionally use "pip -e" to install in editable mode
 conda run -n aqm-eval --help
 ```
 
