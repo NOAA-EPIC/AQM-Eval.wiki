@@ -1,6 +1,6 @@
 ## Download time-varying UFS-SRW inputs
 ```
-aqm-eval data-sync time-varying [OPTIONS]                                             
+aqm-eval aqm-data-sync time-varying [OPTIONS]                                             
                                                                                 
  Download time varying input data for UFS-AQM.                                  
                                                                                 
@@ -41,7 +41,7 @@ aqm-eval data-sync time-varying [OPTIONS]
 
 ## Download UFS-SRW fix data
 ```
-aqm-eval data-sync srw-fixed [OPTIONS]                                                
+aqm-eval aqm-data-sync srw-fixed [OPTIONS]                                                
                                                                                 
  Download SRW fixed data.                                                       
                                                                                 
@@ -61,7 +61,7 @@ aqm-eval data-sync srw-fixed [OPTIONS]
 
 ## Download MELODIES-MONET observations
 ```
-aqm-eval data-sync observations [OPTIONS]                                             
+aqm-eval aqm-data-sync observations [OPTIONS]                                             
                                                                                 
  Download observations for UFS-AQM evaluation.                                  
                                                                                 
