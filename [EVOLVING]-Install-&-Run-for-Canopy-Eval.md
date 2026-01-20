@@ -2,7 +2,7 @@
 
 ## Clone & Build SRW
 
-The target SRW branch is `feat/additional-mm-eval-pkgs`. The full app is not used. However, the `srw_app` conda environment needs to be installed. It's easiest to do that through the build script.
+The target SRW branch is `develop`. The full app is not used. However, the `srw_app` conda environment needs to be installed. It's easiest to do that through the build script.
 
 https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTesting/Quickstart.html#building-and-running-the-ufs-srw-application
 
@@ -11,8 +11,8 @@ https://ufs-srweather-app.readthedocs.io/en/develop/UsersGuide/BuildingRunningTe
 It is best to clone in a directory external to the SRW repository.
 
 ```shell
-branch="feat/additional-mm-pkgs"
-git clone -b ${branch} https://github.com/benkozi/AQM-Eval.git
+branch="develop"
+git clone -b ${branch} https://github.com/NOAA-EPIC/AQM-Eval.git
 ```
 
 ## Install the AQM-Eval conda environment
@@ -27,7 +27,7 @@ conda run -n aqm-eval pip install .
 
 # Run the Evaluation
 
-Nothing special here. Copy the configuration ([`config.canopy-ish-only.yaml`](https://github.com/benkozi/AQM-Eval/blob/feat/additional-mm-pkgs-dev/spike/ufs-srw/config.canopy-ish-only.yaml)) to `config.yaml` like normal. Then generate and launch the workflow. In my test run, it took about 15 minutes once the jobs execute.
+Nothing special here. Copy the configuration ([`config.canopy-ish-only.yaml`](https://github.com/NOAA-EPIC/AQM-Eval/blob/develop/spike/ufs-srw/config.canopy-ish-only.yaml)) to `config.yaml` like normal. Then generate and launch the workflow. In my test run, it took about 15 minutes once the jobs execute.
 
 # Gotchas
 
