@@ -15,7 +15,7 @@ cd AQM-Eval
 # mamba env create is faster and perhaps more reliable on some HPC systems.
 conda env create -f environment.yml  # Optionally use environment-dev.yml if installing a development environment
 conda run -n aqm-eval pip install .  # Optionally use "pip -e" to install in editable mode
-conda run -n aqm-data-sync --help
+conda run -n aqm-eval aqm-data-sync --help
 ```
 
 # Run Tests
