@@ -4,15 +4,18 @@
 
 [aqm-mm-eval](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90mm%E2%80%90eval) --> MELODIES MONET evaluation wrapper tuned to the Shore-Range Weather App's `rocoto`-based UFS-AQM workflow.
 
+[aqm-verify](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm-verify) --> Verify UFS-AQM output using `nccmp`.
+
 # Installation
 
 ```shell
 branch="main"
 git clone -b ${branch} https://github.com/NOAA-EPIC/AQM-Eval.git
 cd AQM-Eval
+# mamba env create is faster and perhaps more reliable on some HPC systems.
 conda env create -f environment.yml  # Optionally use environment-dev.yml if installing a development environment
 conda run -n aqm-eval pip install .  # Optionally use "pip -e" to install in editable mode
-conda run -n aqm-eval --help
+conda run -n aqm-data-sync --help
 ```
 
 # Run Tests
