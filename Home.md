@@ -2,7 +2,7 @@
 
 [aqm-data-sync](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90data%E2%80%90sync) --> Data synchronization utilities for AQM forecasting and evaluation using NOAA-EPIC's data bucket.
 
-[aqm-mm-eval](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90mm%E2%80%90eval) --> MELODIES MONET evaluation wrapper tuned to the Shore-Range Weather App's `rocoto`-based UFS-AQM workflow.
+[aqm-mm-eval](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90mm%E2%80%90eval) --> MELODIES MONET evaluation wrapper tuned to the Short-Range Weather App's `rocoto`-based UFS-AQM workflow.
 
 [aqm-verify](https://github.com/NOAA-EPIC/AQM-Eval/wiki/aqm%E2%80%90verify) --> Verify UFS-AQM output using `nccmp`.
 
